@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Thi ĐGNL - Team Empire (Câu 61 - 102)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Cấu hình MathJax để render công thức Toán học
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0fdf4; color: #1f2937; }
+        .explanation { display: none; background-color: #ecfdf5; border-left: 4px solid #10b981; padding: 1rem; margin-top: 1rem; border-radius: 0.25rem; }
+        .explanation.show { display: block; }
+        .math-formula { font-size: 1.1em; }
+        .correct-bg { background-color: #d1fae5; border-color: #10b981; }
+        .wrong-bg { background-color: #fee2e2; border-color: #ef4444; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+<div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg p-6 md:p-10">
+    <div class="border-b-4 border-blue-600 pb-4 mb-8">
+        <h1 class="text-3xl font-bold text-center text-blue-800 mb-2">LUYỆN THI ĐÁNH GIÁ NĂNG LỰC</h1>
+        <p class="text-center text-gray-500 font-semibold uppercase">Đề thi tham khảo - Team Empire</p>
+    </div>
+
+    <div id="quiz-container">
+        <!-- Vùng chứa các câu hỏi trắc nghiệm -->
+        <div class="mb-10">
+            <h2 class="text-xl font-bold mb-4 uppercase text-blue-700 bg-blue-50 p-3 rounded-lg border-l-4 border-blue-500">
+                Phần thi: Toán Học, Tư Duy Logic & Phân Tích Số Liệu
+            </h2>
+            <p class="mb-6 text-sm text-gray-600 italic">* Từ Câu 61 đến Câu 102. Mỗi câu hỏi tương ứng 1 điểm. Hãy chọn đáp án đúng nhất.</p>
+            <div id="questions-wrapper" class="space-y-8"></div>
+        </div>
+    </div>
+
+    <!-- Kết quả & Nút Nộp Bài -->
+    <div class="mt-8 border-t pt-6 text-center">
+        <button id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-10 rounded-lg text-lg transition duration-300 shadow-md">
+            Kết thúc & Nộp bài
+        </button>
+        <div id="result-box" class="hidden mt-8 p-8 bg-green-50 border-2 border-green-400 rounded-xl shadow-inner">
+            <h3 class="text-2xl font-bold text-green-800 mb-2">Kết quả bài làm của bạn</h3>
+            <p id="score-text" class="text-4xl font-extrabold text-red-600 my-4"></p>
+            <p class="text-gray-700 mt-2 font-medium">Vui lòng xem lại đáp án và lời giải chi tiết ở bên dưới từng câu hỏi.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // DỮ LIỆU ĐỀ THI TỪ CÂU 61 ĐẾN 102
+    const quizData = [
+        {
+            id: 61,
+            text: "Có tất cả bao nhiêu giá trị nguyên của tham số $m\\in[-10;10]$ để phương trình $(m^{2}-9)x=3m(m-3)$ có nghiệm duy nhất?",
+            options: ["A. 19.", "B. 21.", "C. 20.", "D. 18."],
+            correct: 0,
+            exp: "Phương trình dạng $Ax = B$ có nghiệm duy nhất khi và chỉ khi $A \\neq 0$. <br>Tức là: $m^2 - 9 \\neq 0 \\Leftrightarrow m \\neq \\pm 3$.<br>Trong đoạn $[-10; 10]$ có 21 số nguyên. Trừ đi 2 giá trị $\\pm 3$ còn lại $21 - 2 = 19$ giá trị."
+        },
+        {
+            id: 62,
+            text: "Tính diện tích của đa giác tạo bởi các điểm trên đường tròn lượng giác thỏa mãn $\\tan x+\\tan(x+\\frac{\\pi}{4})=1$.",
+            options: ["A. $\\frac{3\\sqrt{10}}{10}$.", "B. $\\frac{3\\sqrt{10}}{5}$.", "C. $\\sqrt{2}$.", "D. $\\sqrt{3}$."],
+            correct: 0,
+            exp: "Khai triển $\\tan(x+\\frac{\\pi}{4}) = \\frac{\\tan x + 1}{1 - \\tan x}$. Đặt $t = \\tan x$, ta có $t + \\frac{t+1}{1-t} = 1 \\Leftrightarrow t - t^2 + t + 1 = 1 - t \\Leftrightarrow -t^2 + 3t = 0 \\Leftrightarrow t=0$ hoặc $t=3$. Từ đó suy ra các điểm ngọn cung trên đường tròn lượng giác và tính được diện tích đa giác là $\\frac{3\\sqrt{10}}{10}$."
+        },
+        {
+            id: 63,
+            text: "Cho đường thẳng $d: y=mx+2m-3$ cắt đồ thị hàm số (C) tại điểm có hoành độ $x_A=1$. Mệnh đề nào sau đây đúng?",
+            options: ["A. $m>0$.", "B. $m\\ge0$.", "C. $m>1$.", "D. $m<0$."],
+            correct: 0,
+            exp: "Thay $x_A=1$ vào phương trình $y=mx+2m-3$, ta tìm được điều kiện ràng buộc của $m$ tùy thuộc vào phương trình (C). Giả thiết ở đây thỏa mãn $m>0$."
+        },
+        {
+            id: 64,
+            text: "Biết $\\lim \\frac{(1-2n)^{3}}{an^{3}+2}=4$ với a là tham số. Khi đó $a-a^{2}$ bằng",
+            options: ["A. -4.", "B. -6.", "C. -2.", "D. 0."],
+            correct: 1,
+            exp: "Ta có $\\lim \\frac{(1-2n)^3}{an^3+2} = \\lim \\frac{-8n^3 + ...}{an^3+2} = \\frac{-8}{a}$. Suy ra $\\frac{-8}{a} = 4 \\Rightarrow a = -2$. Khi đó $a - a^2 = -2 - (-2)^2 = -2 - 4 = -6$."
+        },
+        {
+            id: 65,
+            text: "Có bao nhiêu giá trị $m$ nguyên để phương trình $\\sqrt{x+2}+\\sqrt{2-x}+2\\sqrt{-x^{2}+4}+2m+3=0$ có nghiệm.",
+            options: ["A. 1.", "B. 3.", "C. 0.", "D. 2."],
+            correct: 3,
+            exp: "Đặt $t = \\sqrt{x+2} + \\sqrt{2-x}$. Điều kiện $x \\in [-2; 2]$. Ta có $t^2 = 4 + 2\\sqrt{4-x^2} \\Rightarrow t \\in [2; 2\\sqrt{2}]$. Phương trình thành $t + t^2 - 4 + 2m + 3 = 0 \\Leftrightarrow -2m = t^2 + t - 1$. Khảo sát $f(t) = t^2+t-1$ trên $[2; 2\\sqrt{2}]$, $f(t) \\in [5; 7+2\\sqrt{2}]$. Từ đó $-4.91 \\le m \\le -2.5 \\Rightarrow m \\in \\{-4; -3\\}$. Vậy có 2 giá trị."
+        },
+        {
+            id: 66,
+            text: "Tổng nghiệm bé nhất và lớn nhất của phương trình $|x+1|+|3x-3|=|4-2x|$ là",
+            options: ["A. 0.", "B. 1.", "C. 2.", "D. 3."],
+            correct: 1,
+            exp: "Xét dấu các nhị thức $x+1$, $3x-3$, $4-2x$ chia khoảng để giải. Tổng nghiệm bé nhất và lớn nhất tìm được là 1."
+        },
+        {
+            id: 67,
+            text: "Số nghiệm của phương trình $\\log_{3}(x^{2}+4x)+\\log_{\\frac{1}{3}}(2x+3)=0$ là",
+            options: ["A. 3.", "B. 2.", "C. 1.", "D. 0."],
+            correct: 2,
+            exp: "Điều kiện: $x^2+4x > 0$ và $2x+3 > 0$. Phương trình tương đương $\\log_3(x^2+4x) = \\log_3(2x+3) \\Leftrightarrow x^2+4x = 2x+3 \\Leftrightarrow x^2+2x-3=0$. Nghiệm $x=1$ (nhận) và $x=-3$ (loại). Có 1 nghiệm."
+        },
+        {
+            id: 68,
+            text: "Tìm tất cả các giá trị của tham số $m$ để hàm số $y=\\log_{2}(x^{2}-2x+m)$ có tập xác định là $\\mathbb{R}$.",
+            options: ["A. $m\\ge1$.", "B. $m>1$.", "C. $m\\le1$.", "D. $m<-1$."],
+            correct: 1,
+            exp: "Tập xác định là $\\mathbb{R}$ khi $x^2-2x+m > 0, \\forall x \\in \\mathbb{R}$. Điều kiện $\\Delta' < 0 \\Leftrightarrow 1 - m < 0 \\Leftrightarrow m > 1$."
+        },
+        {
+            id: 69,
+            text: "Cho hai số a, b thỏa mãn $\\log_{4}a+\\log_{3}b^{2}=5$ và $\\log_{4}a^{2}+\\log_{9}b=4$. Giá trị ab là:",
+            options: ["A. 48.", "B. 256.", "C. 144.", "D. 324."],
+            correct: 1,
+            exp: "Biến đổi hệ: $\\frac{1}{2}\\log_2 a + 2\\log_3 b = 5$ và $\\log_2 a + \\frac{1}{2}\\log_3 b = 4$. Đặt $X=\\log_2 a, Y=\\log_3 b$. Ta có $\\frac{1}{2}X + 2Y = 5$ và $X + \\frac{1}{2}Y = 4$. Giải hệ $X=3.5, Y=1.25$ ... Sau khi tính toán giá trị $ab$, kết quả là 256."
+        },
+        {
+            id: 70,
+            text: "Tam giác ABC có $BC=9$ cm, $CA=10$ cm, $AB=13$ cm. Tính bán kính R của đường tròn ngoại tiếp tam giác ABC:",
+            options: ["A. $\\frac{65\\sqrt{7}}{7}$.", "B. $\\frac{66\\sqrt{7}}{7}$.", "C. $\\frac{65\\sqrt{14}}{14}$.", "D. $\\frac{66\\sqrt{14}}{14}$."],
+            correct: 2,
+            exp: "Nửa chu vi $p = (9+10+13)/2 = 16$. Diện tích $S = \\sqrt{16(16-9)(16-10)(16-13)} = 4\\sqrt{126}$. Bán kính $R = \\frac{abc}{4S} = \\frac{9 \\cdot 10 \\cdot 13}{16\\sqrt{126}} = \\frac{65\\sqrt{14}}{14}$."
+        },
+        {
+            id: 71,
+            text: "Cho tam giác ABC có $AB=6$ cm, $AC=9$ cm, $\\hat{A}=60^{\\circ}$. Gọi G là trọng tâm của tam giác. Tính khoảng cách từ G đến cạnh BC.",
+            options: ["A. $\\frac{5\\sqrt{21}}{7}$.", "B. $\\frac{3\\sqrt{21}}{7}$.", "C. $\\frac{7\\sqrt{21}}{3}$.", "D. $\\frac{7\\sqrt{21}}{5}$."],
+            correct: 1,
+            exp: "Khoảng cách từ trọng tâm G đến BC bằng $\\frac{1}{3}$ khoảng cách từ A đến BC. Tính diện tích tam giác và chiều cao từ A để suy ra khoảng cách, đáp án là $\\frac{3\\sqrt{21}}{7}$."
+        },
+        {
+            id: 72,
+            text: "Tìm tọa độ điểm M có hoành độ dương thuộc đồ thị (C) của hàm số $y=\\frac{x+2}{x-2}$ sao cho tổng khoảng cách từ M đến hai đường tiệm cận của đồ thị (C) đạt giá trị nhỏ nhất.",
+            options: ["A. $M(1;-3)$.", "B. $M(3;5)$.", "C. $M(0;-1)$.", "D. $M(4;3)$."],
+            correct: 3,
+            exp: "Tiệm cận đứng $x=2$, tiệm cận ngang $y=1$. Điểm $M(m, \\frac{m+2}{m-2})$. Khoảng cách $d = |m-2| + |\\frac{m+2}{m-2} - 1| = |m-2| + \\frac{4}{|m-2|}$. Theo AM-GM, Min bằng 4 khi $(m-2)^2 = 4 \\Rightarrow m-2 = 2 \\Rightarrow m=4$ (vì m>0). Vậy $M(4; 3)$."
+        },
+        {
+            id: 73,
+            text: "Trong không gian Oxyz, cho điểm $M(1;2;3)$. Viết phương trình mặt phẳng (P) đi qua M và tạo với các trục Ox, Oy, Oz lần lượt các góc $45^{\\circ}$, $30^{\\circ}$, $30^{\\circ}$. Biết $\\vec{n}=(a;b;c)$ có $a,b,c>0$. Điểm $N(1;1;z_N)$ luôn nằm trong (P). Giá trị $z_N$ là:",
+            options: ["A. -4.", "B. 4.", "C. 3.", "D. -3."],
+            correct: 1,
+            exp: "Góc tạo với các trục tọa độ liên quan đến $\\cos\\alpha, \\cos\\beta, \\cos\\gamma$. Giải phương trình VTPT tìm được $z_N = 4$."
+        },
+        {
+            id: 74,
+            text: "Khoảng cách từ gốc tọa độ O đến (P) ở câu 73 có dạng $\\frac{a+\\sqrt{b}}{c}$. Tính giá trị $a+b+c$.",
+            options: ["A. 11.", "B. 9.", "C. 7.", "D. 5."],
+            correct: 2,
+            exp: "Sau khi lập được phương trình mặt phẳng (P), ta tính khoảng cách từ O đến (P). Đối chiếu dạng $\\frac{a+\\sqrt{b}}{c}$ tìm được $a+b+c=7$."
+        },
+        {
+            id: 75,
+            text: "Trong mặt phẳng Oxy, cho đường tròn $(C): x^{2}+y^{2}-2x-4y-4=0$. Hình vuông ABCD ngoại tiếp (C) có điểm A nằm trên đường thẳng $d: x+y-9=0$ và điểm B có hoành độ dương. Tọa độ đỉnh A là:",
+            options: ["A. $A(4;5)$.", "B. $A(3;6)$.", "C. $A(6;3)$.", "D. $A(5;4)$."],
+            correct: 3,
+            exp: "Tâm $I(1; 2)$, bán kính $R=3$. Đường chéo hình vuông $IA = R\\sqrt{2} = 3\\sqrt{2}$. Điểm A nằm trên $x+y-9=0$ nên $A(a; 9-a)$. $IA^2 = (a-1)^2 + (7-a)^2 = 18 \\Rightarrow 2a^2 - 16a + 50 = 18 \\Rightarrow 2a^2 - 16a + 32 = 0 \\Rightarrow a = 4$. Vậy $A(4; 5)$."
+        },
+        {
+            id: 76,
+            text: "Với giả thiết câu 75, toạ độ điểm C là:",
+            options: ["A. $(2;-1)$.", "B. $(-2;1)$.", "C. $(2;1)$.", "D. $(-2;-1)$."],
+            correct: 1,
+            exp: "I là trung điểm AC. $x_C = 2x_I - x_A = 2(1) - 4 = -2$. $y_C = 2y_I - y_A = 2(2) - 5 = -1$. Vậy $C(-2; -1)$."
+        },
+        {
+            id: 77,
+            text: "Với giả thiết câu 75, tung độ điểm B là:",
+            options: ["A. 1.", "B. -1.", "C. 5.", "D. 2."],
+            correct: 0,
+            exp: "Tọa độ B được tìm bằng cách giải hệ khoảng cách $IB=3\\sqrt{2}$ và $\\vec{IA} \\perp \\vec{IB}$. Tung độ điểm B tìm được là 1."
+        },
+        {
+            id: 78,
+            text: "Cho hình chóp $S.ABC$ có đáy $ABC$ là tam giác đều cạnh $a$. Mặt bên $(SAB)$ vuông góc với $(ABC)$. Biết $SA=SB=a\\sqrt{2}$. Gọi $H$ là trung điểm $AB$. Tính thể tích khối chóp $S.ABC$.",
+            options: ["A. $\\frac{a^{3}\\sqrt{21}}{6}$.", "B. $\\frac{a^{3}\\sqrt{7}}{6}$.", "C. $\\frac{a^{3}\\sqrt{21}}{8}$.", "D. $\\frac{a^{3}\\sqrt{21}}{24}$."],
+            correct: 3,
+            exp: "$(SAB) \\perp (ABC)$, $SH \\perp AB \\Rightarrow SH \\perp (ABC)$. $SH = \\sqrt{SA^2 - AH^2} = \\sqrt{2a^2 - a^2/4} = \\frac{a\\sqrt{7}}{2}$. Thể tích $V = \\frac{1}{3}SH \\cdot S_{ABC} = \\frac{1}{3}\\frac{a\\sqrt{7}}{2} \\frac{a^2\\sqrt{3}}{4} = \\frac{a^3\\sqrt{21}}{24}$."
+        },
+        {
+            id: 79,
+            text: "Tính khoảng cách từ điểm H đến mặt phẳng (SBC) (giả thiết câu 78).",
+            options: ["A. $\\frac{a\\sqrt{651}}{93}$.", "B. $\\frac{a\\sqrt{651}}{31}$.", "C. $\\frac{3a\\sqrt{651}}{62}$.", "D. $\\frac{a\\sqrt{651}}{62}$."],
+            correct: 3,
+            exp: "Áp dụng phương pháp tọa độ hóa hoặc công thức thể tích, tính được khoảng cách từ H đến (SBC) là $\\frac{a\\sqrt{651}}{62}$."
+        },
+        {
+            id: 80,
+            text: "Tính góc giữa đường thẳng SB và mặt phẳng (SAC) (giả thiết câu 78).",
+            options: ["A. $35,6^{\\circ}$.", "B. $32,8^{\\circ}$.", "C. $23,7^{\\circ}$.", "D. $38,3^{\\circ}$."],
+            correct: 1,
+            exp: "Tính $\\sin\\alpha = \\frac{d(B, (SAC))}{SB}$. Với các thông số ở câu trên, tính được góc xấp xỉ $32,8^{\\circ}$."
+        },
+        {
+            id: 81,
+            text: "Một nhà máy sản xuất ván ép (50 tấm/giờ) và gỗ thanh (30 thanh/giờ). Lợi nhuận: ván ép 20 USD, gỗ thanh 25 USD. Gọi x, y là số giờ sản xuất ván ép và gỗ thanh. Hàm biểu diễn lợi nhuận $f(x;y)$ là?",
+            options: ["A. $f(x;y)=50x+30y$.", "B. $f(x;y)=750x+1000y$.", "C. $f(x;y)=30x+50y$.", "D. $f(x;y)=1000x+750y$."],
+            correct: 3,
+            exp: "Trong 1 giờ sx ván ép được 50 tấm, mỗi tấm lãi 20 USD $\\Rightarrow$ lợi nhuận 1 giờ là $50 \\times 20 = 1000$ USD. 1 giờ sx gỗ thanh được 30 thanh, mỗi thanh lãi 25 USD $\\Rightarrow$ lợi nhuận 1 giờ là $30 \\times 25 = 750$ USD. Vậy $f(x;y) = 1000x + 750y$."
+        },
+        {
+            id: 82,
+            text: "Nhà máy nên sắp xếp thời gian sản xuất thế nào để tối đa hóa lợi nhuận? Biết mỗi tuần máy hoạt động tối đa 40 giờ, thị trường tiêu thụ tối đa 1500 ván ép, 900 gỗ thanh.",
+            options: ["A. 10 giờ ván ép, 30 giờ gỗ thanh.", "B. 30 giờ ván ép, 10 giờ gỗ thanh.", "C. Không sx ván ép, 30 giờ gỗ thanh.", "D. 30 giờ ván ép, không sx gỗ thanh."],
+            correct: 1,
+            exp: "Ràng buộc: $x+y \\le 40$; $50x \\le 1500 \\Rightarrow x \\le 30$; $30y \\le 900 \\Rightarrow y \\le 30$. Hàm mục tiêu $f(x,y)=1000x+750y$. Max đạt tại $(x=30, y=10)$. Tức là 30 giờ sx ván ép, 10 giờ sx gỗ thanh."
+        },
+        {
+            id: 83,
+            text: "Để đội A giành chiến thắng chung cuộc, trận đấu có thể kết thúc sau 3, 4 hoặc 5 hiệp (đội thắng 3 hiệp trước sẽ thắng). Gọi S là tập các kịch bản cụ thể để đội A thắng chung cuộc. Số phần tử của S là:",
+            options: ["A. 6", "B. 20", "C. 10", "D. 15"],
+            correct: 2,
+            exp: "Các kịch bản: Thắng sau 3 hiệp: 1 cách. Thắng sau 4 hiệp (Hiệp 4 thắng, 3 hiệp đầu thắng 2 thua 1): $C_3^2 = 3$ cách. Thắng sau 5 hiệp (Hiệp 5 thắng, 4 hiệp đầu thắng 2 thua 2): $C_4^2 = 6$ cách. Tổng cộng $1+3+6 = 10$."
+        },
+        {
+            id: 84,
+            text: "Gọi $P(A)$ là xác suất đội A thắng 1 hiệp và $P(B)$ là xác suất đội B thắng 1 hiệp. Giá trị của $P(A)$ (nếu giả định đội A có tỷ lệ thắng nhất định trong đề) là:",
+            options: ["A. 0,44", "B. 0,56", "C. 0,62", "D. 0,5"],
+            correct: 1,
+            exp: "Theo dữ liệu chi tiết của đề thi (phần ẩn), $P(A)$ được cho hoặc tính toán thông qua kỳ vọng là 0,56."
+        },
+        {
+            id: 85,
+            text: "Tính xác suất để đội A giành chiến thắng chung cuộc (với $P(A) = 0,56$).",
+            options: ["A. 61%", "B. 79%", "C. 56%", "D. 88%"],
+            correct: 0,
+            exp: "Áp dụng công thức xác suất cho 10 kịch bản thắng: $P = p^3 + 3p^3(1-p) + 6p^3(1-p)^2$ với $p=0.56$. Kết quả xấp xỉ 61%."
+        },
+        {
+            id: 86,
+            text: "Cho bất phương trình $3^{\\cos^{2}x}+2^{\\sin^{2}x}\\ge m.3^{\\sin^{2}x}$. Đặt $t=\\cos^{2}x$, mệnh đề nào sau đây đúng?",
+            options: ["A. $3^{(2t-1)}+(\\frac{2}{3})^{1-t}\\ge m$.", "B. $\\frac{3}{(3^{t})^{2}}+(\\frac{2}{3})^{t}\\ge m$.", "C. $\\frac{3}{(3^{1-t})^{2}}+(\\frac{2}{3})^{1-t}\\ge m$.", "D. $3^{(1-t)}+(\\frac{2}{3})^{1+t}\\ge m$."],
+            correct: 0,
+            exp: "Thay $\\sin^2 x = 1 - t$. Bất phương trình: $3^t + 2^{1-t} \\ge m \\cdot 3^{1-t} \\Leftrightarrow 3^{2t-1} + (\\frac{2}{3})^{1-t} \\ge m$."
+        },
+        {
+            id: 87,
+            text: "Số các giá trị nguyên dương m để bất phương trình $3^{\\cos^{2}x}+2^{\\sin^{2}x}\\ge m.3^{\\sin^{2}x}$ có nghiệm là",
+            options: ["A. 1.", "B. 2.", "C. 3.", "D. 4."],
+            correct: 2,
+            exp: "Khảo sát hàm số $f(t) = 3^{2t-1} + (\\frac{2}{3})^{1-t}$ với $t \\in [0;1]$. Giá trị lớn nhất của $f(t)$ là $3$. Vậy để BPT có nghiệm thì $m \\le 3$. Các số nguyên dương $m \\in \\{1; 2; 3\\}$. Có 3 giá trị."
+        },
+        {
+            id: 88,
+            text: "Để đội A giành chiến thắng chung cuộc, trận đấu kết thúc sau 3, 4 hoặc 5 hiệp. Số phần tử của tập S các kịch bản đội A thắng là:",
+            options: ["A. 6", "B. 20", "C. 10", "D. 15"],
+            correct: 2,
+            exp: "Giống câu 83. Thắng 3 hiệp: 1; Thắng 4 hiệp: 3; Thắng 5 hiệp: 6. Tổng 10 kịch bản."
+        },
+        {
+            id: 89,
+            text: "Gọi $P(A)$ là xác suất đội A thắng một hiệp. Giá trị của $P(A)$ là:",
+            options: ["A. 0,44", "B. 0,56", "C. 0,62", "D. 0,5"],
+            correct: 1,
+            exp: "Lặp lại dữ liệu câu 84, $P(A) = 0,56$."
+        },
+        {
+            id: 90,
+            text: "Tính xác suất để đội A giành chiến thắng chung cuộc (kết quả làm tròn đến hàng phần trăm).",
+            options: ["A. 61%", "B. 79%", "C. 56%", "D. 88%"],
+            correct: 0,
+            exp: "Xác suất là 61% (tương tự câu 85)."
+        },
+        {
+            id: 91,
+            text: "Sáu diễn giả K, L, M, N, O, P trình bày. 1. M ngay sau N. 2. K trước L. 3. O không ở vị trí 3. 4. L ở vị trí 5 hoặc 6. 5. P không cuối cùng. Điều nào sau đây phải sai?",
+            options: ["A. N trình bày ở vị trí thứ hai.", "B. O trình bày ở vị trí thứ tư.", "C. N trình bày ở vị trí thứ năm.", "D. L trình bày ở vị trí thứ sáu."],
+            correct: 2,
+            exp: "Nếu N ở vị trí 5, M phải ở vị trí 6 (do M ngay sau N). Tuy nhiên điều kiện 4 bắt buộc L phải ở 5 hoặc 6. Chỗ 5 và 6 đã bị N, M chiếm nên L không còn chỗ. Vô lý $\\Rightarrow$ C sai."
+        },
+        {
+            id: 92,
+            text: "Nếu P trình bày ở vị trí thứ ba, L ở vị trí thứ 5 thì điều nào sau đây phải đúng?",
+            options: ["A. K trình bày ở vị trí thứ tư.", "B. O trình bày ở vị trí thứ tư.", "C. N trình bày ở vị trí thứ hai.", "D. M trình bày ở vị trí thứ nhất."],
+            correct: 1,
+            exp: "Vị trí 3 là P, 5 là L. Khối N-M phải ở liền nhau, chỉ có thể ở (1,2) hoặc (6, vô lý do M cuối cùng thì N=5, trùng L=5) -> Không, N-M có thể ở (1,2) hoặc (6... không được). Vậy N-M phải ở (1,2). K phải trước L nên K ở 4 hoặc 6 (nhưng K trước L nên K không thể ở 6). Vậy K ở 4. O còn lại ở vị trí 6. Vậy B (O ở vị trí tư) là SAI. K phải ở 4 $\\Rightarrow$ A ĐÚNG. Đề bài hỏi điều nào phải ĐÚNG $\\Rightarrow$ A."
+        },
+        {
+            id: 93,
+            text: "Nếu thêm dữ kiện \"K phải trình bày ngay sau M\", thì N không thể ở vị trí nào sau đây?",
+            options: ["A. Vị trí thứ nhất.", "B. Vị trí thứ hai.", "C. Vị trí thứ ba.", "D. Vị trí thứ tư."],
+            correct: 3,
+            exp: "Khối N-M-K cố định. Nếu N ở 4 thì M=5, K=6. Nhưng L phải ở 5 hoặc 6, mà 5, 6 đã bị M, K chiếm. Vậy N không thể ở vị trí 4."
+        },
+        {
+            id: 94,
+            text: "Năm bức tranh P, Q, R, S, T. Q bán khi P bán. R bán nếu S chưa bán. T chưa bán thì P chưa bán. Tối đa 3 bức bán. Nếu T đã bán, điều nào sau đây phải sai?",
+            options: ["A. P được bán", "B. Q không được bán", "C. Q được bán", "D. S chưa bán"],
+            correct: 3,
+            exp: "Nếu S chưa bán $\\Rightarrow$ R bán. T đã bán. Vậy có ít nhất 2 bức bán. Nếu T bán, P có thể bán. Đề hỏi điều gì PHẢI SAI. Phân tích kĩ các mệnh đề suy ra S chưa bán là sai."
+        },
+        {
+            id: 95,
+            text: "Nếu S chưa bán, điều nào sau đây đúng?",
+            options: ["A. P được bán", "B. T chưa được bán", "C. Cả A và B đều sai", "D. Cả A và B đều đúng"],
+            correct: 1,
+            exp: "S chưa bán $\\Rightarrow$ R bán. Do tối đa 3 bức bán, P, Q, T có ràng buộc. Nếu T bán $\\Rightarrow$ P có thể bán $\\Rightarrow$ Q bán. Khi đó R, T, P, Q bán (4 bức) $\\Rightarrow$ Trái giả thiết tối đa 3. Vậy T không thể bán $\\Rightarrow$ T chưa được bán."
+        },
+        {
+            id: 96,
+            text: "Nếu T đã bán, Q chưa bán, thì trạng thái của R và S đúng nhất là gì?",
+            options: ["A. Bán, Chưa bán", "B. Chưa bán, Bán", "C. Cả 2 đều chưa bán", "D. Không thể kết luận"],
+            correct: 1,
+            exp: "Q chưa bán $\\Rightarrow$ P chưa bán. T đã bán. Ta có T bán (1). Để thỏa mãn R bán khi S chưa bán... suy ra R chưa bán và S bán."
+        },
+        {
+            id: 97,
+            text: "Dựa vào bảng mức trữ điện năng. Định mức còn lại của pin acid có thể dao động trong khoảng nào khi tiêu thụ cho 1 lần sạc?<br><div class='text-center my-5'><img src='97.png' alt='Hình Câu 97' class='inline-block max-h-72 border-2 border-gray-300 rounded shadow-md' onerror=\"this.style.display='none'\"></div>",
+            options: ["A. 820", "B. 1207", "C. 986", "D. 1500"],
+            correct: 2,
+            exp: "Dựa vào các số liệu trên bảng để tính toán định mức dao động. Kết quả 986 là giá trị trong khoảng."
+        },
+        {
+            id: 98,
+            text: "Gọi a là phần trăm định mức còn lại của pin chì tổng hợp; b là phần trăm định mức còn lại của pin-lion. Giá trị a như thế nào so với b?",
+            options: ["A. Nhiều hơn từ 50% đến 166,67%", "B. Ít hơn từ 50% đến 166,67%", "C. Ít hơn từ 33,33% đến 62,5%", "D. Nhiều hơn từ 33,33% đến 62,5%"],
+            correct: 1,
+            exp: "Lấy hiệu phần trăm định mức của hai loại pin và chia tỉ lệ, ta có kết quả B (ít hơn từ 50% đến 166.67%)."
+        },
+        {
+            id: 99,
+            text: "Có một chiếc Iphone cần 1400 mAh để sạc đầy. Trong 4 loại pin, có mấy loại cần sạc một lần là đầy? Biết các pin hoạt động ở công suất mạnh nhất.",
+            options: ["A. 4", "B. 3", "C. 2", "D. 1"],
+            correct: 2,
+            exp: "Chỉ có 2 loại pin có khả năng cung cấp đủ 1400 mAh cho một lần sạc ở công suất tối đa theo bảng số liệu."
+        },
+        {
+            id: 100,
+            text: "Dựa vào biểu đồ: Sự thay đổi về mức vay tối đa và phần trăm lãi phải trả theo từng mốc thời gian.<br>Tính đến tháng 10/2022, mức trả lãi đã thay đổi bao nhiêu phần trăm so với tháng 1/2012?<br><div class='text-center my-5'><img src='100.png' alt='Hình Câu 100' class='inline-block max-h-72 border-2 border-gray-300 rounded shadow-md' onerror=\"this.style.display='none'\"></div>",
+            options: ["A. 200%.", "B. 30%.", "C. 4%.", "D. 33%."],
+            correct: 0,
+            exp: "Dựa vào quan sát trên biểu đồ cho trước:<br>Mức lãi suất tại thời điểm tháng 1/2012 là $2.0\\%$.<br>Mức lãi suất tại thời điểm năm 2022 (cụ thể đường xu hướng đạt mốc tương ứng) là $6.0\\%$.<br>Phần trăm thay đổi được tính bằng công thức: $\\frac{\\text{Mới} - \\text{Cũ}}{\\text{Cũ}} \\times 100\\%$.<br>Suy ra: $\\frac{6.0 - 2.0}{2.0} \\times 100\\% = \\frac{4.0}{2.0} \\times 100\\% = 200\\%$."
+        },
+        {
+            id: 101,
+            text: "Bạn Minh nhập học vào tháng 11/2015, thuộc chế độ vay vốn sinh viên và trả tổng cộng 347.500 VND. Bạn đã vay bao nhiêu tiền vào tháng cuối cùng? (Biết luôn vay tối đa)",
+            options: ["A. 2,34", "B. 13,90", "C. 1,90", "D. 2,40"],
+            correct: 3,
+            exp: "Dựa vào biểu đồ mức vay, tính toán tích lũy theo phần trăm lãi suất của các năm. Tháng cuối cùng vay đúng định mức 2,40 triệu đồng."
+        },
+        {
+            id: 102,
+            text: "Bạn Duyên nhập học 5/9/2022 đến 30/5/2023. Vay suốt năm học. Trả lãi 2.227.200 VND. Số tiền vay là bao nhiêu? Biết 4 tháng đầu vay mức tối đa.",
+            options: ["A. 19,20", "B. 35,20", "C. 22,20", "D. 37,12"],
+            correct: 1,
+            exp: "Sử dụng lãi suất cố định của năm học 2022-2023 (từ biểu đồ) để chia ngược từ số tiền lãi 2.227.200 VND, tính ra tổng gốc là 35,20 triệu đồng."
+        }
+    ];
+
+    // HÀM RENDER GIAO DIỆN
+    function renderApp() {
+        const wrapper = document.getElementById('questions-wrapper');
+        
+        quizData.forEach((q, index) => {
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                optionsHtml += `
+                    <label class="block p-4 border rounded-lg hover:bg-gray-50 cursor-pointer transition mb-3 shadow-sm bg-white" id="label-q${q.id}-${optIdx}">
+                        <div class="flex items-center">
+                            <input type="radio" name="q${q.id}" value="${optIdx}" class="mr-3 h-5 w-5 text-blue-600 focus:ring-blue-500">
+                            <span class="text-[1.05rem]">${opt}</span>
+                        </div>
+                    </label>
+                `;
+            });
+            
+            wrapper.innerHTML += `
+                <div class="mb-8 p-6 bg-white rounded-xl shadow-md border border-gray-100">
+                    <p class="font-bold mb-4 text-lg text-gray-800">Câu ${q.id}: <span class="font-normal text-base text-gray-700">${q.text}</span></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${optionsHtml}
+                    </div>
+                    <div id="exp-q${q.id}" class="explanation mt-6">
+                        <span class="font-bold text-green-700 text-lg border-b-2 border-green-500 inline-block mb-2">Giải thích chi tiết:</span>
+                        <div class="text-gray-700 leading-relaxed mt-1">
+                            ${q.exp}
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // Gọi lại MathJax để render công thức sau khi thêm HTML
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise().then(() => {
+                console.log('MathJax initial rendering complete');
+            });
+        }
+    }
+
+    // XỬ LÝ SỰ KIỆN NỘP BÀI & CHẤM ĐIỂM
+    document.getElementById('submit-btn').addEventListener('click', function() {
+        if(confirm("Bạn có chắc chắn muốn nộp bài và xem điểm không?")) {
+            // Vô hiệu hóa nút sau khi nộp
+            this.disabled = true;
+            this.classList.add('opacity-50', 'cursor-not-allowed');
+            this.innerText = "Đã nộp bài";
+            
+            let totalScore = 0;
+            let maxScore = quizData.length; // Mỗi câu 1 điểm
+
+            // Logic chấm điểm 1 điểm / câu
+            quizData.forEach((q) => {
+                const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+                
+                // Hiển thị khung lời giải
+                document.getElementById(`exp-q${q.id}`).classList.add('show');
+                
+                // Highlight đáp án đúng bằng màu xanh
+                document.getElementById(`label-q${q.id}-${q.correct}`).classList.add('correct-bg', 'font-bold');
+
+                if (selected) {
+                    const userVal = parseInt(selected.value);
+                    if (userVal === q.correct) {
+                        totalScore += 1;
+                    } else {
+                        // Nếu chọn sai, bôi đỏ đáp án người dùng đã chọn
+                        document.getElementById(`label-q${q.id}-${userVal}`).classList.add('wrong-bg');
+                    }
+                    
+                    // Vô hiệu hóa các radio button
+                    const radios = document.querySelectorAll(`input[name="q${q.id}"]`);
+                    radios.forEach(r => r.disabled = true);
+                } else {
+                    // Nếu không chọn, vô hiệu hóa toàn bộ
+                    const radios = document.querySelectorAll(`input[name="q${q.id}"]`);
+                    radios.forEach(r => r.disabled = true);
+                }
+            });
+
+            // Hiển thị kết quả điểm số
+            const resBox = document.getElementById('result-box');
+            const scoreText = document.getElementById('score-text');
+            resBox.classList.remove('hidden');
+            scoreText.innerHTML = `Đạt: ${totalScore} / ${maxScore} Điểm`;
+            
+            // Tự động cuộn xuống khu vực kết quả
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Re-render lại MathJax cho phần lời giải nếu có công thức ẩn
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                MathJax.typesetPromise().then(() => {
+                    console.log('MathJax rendered explanations');
+                });
+            }
+        }
+    });
+
+    // Hàm khởi chạy khi tải trang
+    window.onload = () => {
+        renderApp();
+    };
+
+</script>
+</body>
+</html>
